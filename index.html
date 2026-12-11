@@ -105,7 +105,7 @@
   .face.front img{width:100%; height:100%; object-fit:cover; object-position:center 32%; display:block;}
   .face.front::after{content:""; position:absolute; inset:0; box-shadow:inset 0 0 0 1px rgba(61,15,46,.18); border-radius:10px;}
   .face.back{transform:rotateY(180deg); background:linear-gradient(165deg,#4a1450,#1c0b2e); color:#f7f3e8; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px;}
-  .face.back .serif{font-size:clamp(24px,5vw,34px); font-style:italic; line-height:1.3;}
+  .face.back .serif{font-size:clamp(17px,2.3vw,23px); font-style:italic; line-height:1.4;}
   .face.back p{font-size:14px; color:#e6d9ff; margin-top:14px;}
   .back-lines{width:min(320px,80%); margin-top:22px;}
   .back-lines i{display:block; height:1px; background:rgba(247,243,232,.35); margin:13px 0;}
@@ -244,7 +244,7 @@
           <div class="face front"><img id="villageImg" alt="Pueblo navideño nevado con un chalet iluminado y un trineo"></div>
           <div class="face back">
             <div class="serif">Que tu árbol tenga más capas de seguridad que de luces, y que estas fiestas el único log que revises sea el del horno.</div>
-            <p>Firmado: Hacking Accenture 🎄</p>
+            <p>Firmado: el equipo que no despliega en Nochebuena 🎄</p>
             <div class="back-lines"><i></i><i></i><i></i></div>
           </div>
         </div>
@@ -254,8 +254,8 @@
         <div class="stamp"><b>❄</b>POLO NORTE<br>2026</div>
         <div class="eyebrow">Una postal del Polo Norte</div>
         <h2 class="serif">¡Feliz<br>Navidad!</h2>
-        <p>Lo de los 500 € era broma. Esta felicitación sí va en serio.</p>
-        <p>Que estas fiestas te dejen tiempo para desconectar, alargar la sobremesa y estar con la gente que quieres. Y que el año nuevo te traiga más aciertos que alertas y algún hallazgo que celebrar.</p>
+        <p>Lo de los 500 € era un señuelo de manual (picaste, pero con estilo). El premio de verdad es esta postal… y el turrón que logres defender en la mesa.</p>
+        <p>Que estas fiestas vengan con cero alertas, backups de descanso y una sobremesa tan larga que haya que pedir horas extra.</p>
         <p class="sign">Con cariño, Hacking Accenture</p>
         <div class="badge"><b><i>&gt;</i> Accenture</b><span>CIBERSEGURIDAD</span></div>
       </div>
@@ -667,16 +667,17 @@ $("restartBtn").addEventListener("click", () => {
   toast("Tarjeta reiniciada");
 });
 
-/* ---------- música navideña (Jingle Bells · WebAudio) ---------- */
+/* ---------- música navideña (Noche de Paz / Silent Night · WebAudio) ---------- */
 let audioCtx = null, masterGain = null, musicOn = true, musicStarted = false, melodyTimer = null;
-const NOTE = { C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99 };
+const NOTE = { E4:329.63, G4:392.00, A4:440.00, B4:493.88, C5:523.25, D5:587.33 };
 const MELODY = [
-  ["E5",1],["E5",1],["E5",2],  ["E5",1],["E5",1],["E5",2],
-  ["E5",1],["G5",1],["C5",1],["D5",1],["E5",4],
-  ["F5",1],["F5",1],["F5",1],["F5",1],  ["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],
-  ["E5",1],["D5",1],["D5",1],["E5",1],  ["D5",2],["G5",2],  ["REST",2]
+  ["G4",1.5],["A4",.5],["G4",1],["E4",3],
+  ["G4",1.5],["A4",.5],["G4",1],["E4",3],
+  ["D5",2],["D5",1],["B4",3],
+  ["C5",2],["C5",1],["G4",3],
+  ["REST",2]
 ];
-const BEAT = 0.34;
+const BEAT = 0.40;
 function ensureAudio(){
   if (audioCtx) return;
   const AC = window.AudioContext || window.webkitAudioContext;
