@@ -2175,10 +2175,7 @@ requestPage(location.hash.replace("#","") || "inicio", false);
     dismissedCount += 1;
     modal.hidden = true;
     if (typeof toast === 'function') {
-      const remaining = maxAlerts - shownCount;
-      toast(remaining > 0
-        ? `Time Report pospuesto… time.report.due volverá a insistir (${remaining} avisos pendientes).`
-        : 'time.report.due cerrado. El reno de Staffing te concede una tregua navideña.');
+      toast('time.report.due cerrado. El reno de Staffing te concede una tregua navideña.');
     }
     // La siguiente aparición se activa al avanzar de escena, no inmediatamente.
   }
