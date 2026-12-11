@@ -31,11 +31,11 @@
   .progress{flex:1; height:8px; background:rgba(255,255,255,.12); border-radius:99px; overflow:hidden;}
   .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--gold),var(--red)); transition:width .5s ease;}
   .pageno{font-size:12px; color:var(--mut); white-space:nowrap;}
-  .musicbtn{flex:none; width:30px; height:30px; display:grid; place-items:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:999px; color:#fff; font-size:14px; line-height:1; cursor:pointer; padding:0;}
+  .musicbtn{position:fixed; top:calc(12px + env(safe-area-inset-top)); right:14px; z-index:80; width:40px; height:40px; display:grid; place-items:center; background:rgba(13,24,46,.75); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.18); border-radius:999px; color:#fff; font-size:17px; line-height:1; cursor:pointer; padding:0; box-shadow:0 6px 18px rgba(0,0,0,.4);}
   .musicbtn:active{transform:scale(.92);}
 
   /* ---------- pages ---------- */
-  main{position:relative; z-index:2; max-width:760px; margin:0 auto; padding:92px 16px 40px;}
+  main{position:relative; z-index:2; max-width:760px; margin:0 auto; padding:54px 16px 40px;}
   .page{display:none; min-height:calc(100dvh - 160px); flex-direction:column; justify-content:center; animation:slide .45s ease both;}
   .page.active{display:flex;}
   @keyframes slide{from{opacity:0; transform:translateX(26px)}to{opacity:1; transform:none}}
@@ -160,8 +160,8 @@
   .toast.show{transform:translate(-50%,0);}
   footer{position:relative; z-index:2; text-align:center; padding:10px 14px 26px; font-size:12.5px; color:#8fa3c4;}
   @media (max-width:680px){
-    main{padding:84px 14px 20px;}
-    .page{min-height:calc(100dvh - 148px);}
+    main{padding:48px 14px 20px;}
+    .page{min-height:calc(100dvh - 110px);}
     h1{font-size:clamp(32px,8.5vw,46px);}
     .lead{font-size:15px;}
     .postcard{grid-template-columns:1fr;}
@@ -178,14 +178,7 @@
 <canvas id="snow"></canvas>
 <canvas id="confetti"></canvas>
 
-<header class="topbar">
-  <div class="toprow">
-    <div class="brand">Hacking Accenture</div>
-    <div class="progress"><i id="progressBar"></i></div>
-    <div class="pageno" id="pageNo">1/6</div>
-    <button class="musicbtn" id="musicBtn" aria-label="Música de fondo" title="Música navideña">🔊</button>
-  </div>
-</header>
+<button class="musicbtn" id="musicBtn" aria-label="Música de fondo" title="Música navideña">🔊</button>
 
 <main>
   <!-- ============ 1 · LANDING ============ -->
@@ -264,7 +257,7 @@
         <p>Lo de los 500 € era broma. Esta felicitación sí va en serio.</p>
         <p>Que estas fiestas te dejen tiempo para desconectar, alargar la sobremesa y estar con la gente que quieres. Y que el año nuevo te traiga más aciertos que alertas y algún hallazgo que celebrar.</p>
         <p class="sign">Con cariño, Hacking Accenture</p>
-        <div class="badge"><b><i>&gt;</i> accenture</b><span>CIBERSEGURIDAD</span></div>
+        <div class="badge"><b><i>&gt;</i> Accenture</b><span>CIBERSEGURIDAD</span></div>
       </div>
     </div>
     <div class="btnrow">
@@ -327,7 +320,7 @@
       <p class="serif" style="font-size:22px; font-style:italic; line-height:1.5;">«Que tu única brecha estas fiestas sea la del turrón, tu único phishing el villancico que se te pega y tu único zero-day, abrir los regalos el 25.»</p>
       <p style="margin-top:14px; color:#cfe0f5; line-height:1.6;">Gracias por un año de retos compartidos, cafés largos y alguna alerta a deshora. Que estas fiestas te traigan desconexión de verdad, sobremesas que no acaban y tiempo con quien quieres.</p>
       <p class="serif" style="margin-top:12px; font-weight:700;">— Hacking Accenture</p>
-      <div class="badge" style="margin-top:16px;"><b><i>&gt;</i> accenture</b><span>CIBERSEGURIDAD</span></div>
+      <div class="badge" style="margin-top:16px;"><b><i>&gt;</i> Accenture</b><span>CIBERSEGURIDAD</span></div>
       <div class="btnrow">
         <button class="btn btn-gold" id="downloadBtn2">↓ Descargar postal PNG</button>
         <button class="btn btn-green" id="copyBtn">Copiar felicitación</button>
@@ -418,8 +411,9 @@ const visited = new Set(["inicio"]);
 let current = "inicio";
 function renderNav(){
   const idx = PAGES.indexOf(current);
-  $("progressBar").style.width = ((idx+1)/PAGES.length*100) + "%";
-  $("pageNo").textContent = (idx+1) + "/" + PAGES.length;
+  const bar = $("progressBar"), no = $("pageNo");
+  if (bar) bar.style.width = ((idx+1)/PAGES.length*100) + "%";
+  if (no) no.textContent = (idx+1) + "/" + PAGES.length;
 }
 function goTo(page, push = true){
   if (!PAGES.includes(page)) page = "inicio";
