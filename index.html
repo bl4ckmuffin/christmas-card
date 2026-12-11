@@ -70,8 +70,8 @@
       /* ---------- Ventana de navegador falsa ---------- */
       .browser {
         width: min(880px, 100%);
-        background: linear-gradient(180deg, #fdfdfb, #f3f5f2);
-        color: #1c2b3a;
+        background: linear-gradient(180deg, #1a0a0a, #0d1a12);
+        color: #f0e8dc;
         border-radius: 22px;
         box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 6px rgba(255,255,255,.14), 0 0 0 7px rgba(255,255,255,.06);
         overflow: hidden;
@@ -81,37 +81,38 @@
       .chrome {
         display: flex; align-items: center; gap: 12px;
         padding: 10px 14px;
-        background: linear-gradient(180deg, #eef0ee, #dde1dd);
-        border-bottom: 1px solid #c9cec9;
+        background: linear-gradient(180deg, #1e1e1e, #161616);
+        border-bottom: 1px solid #333;
         flex: none;
       }
       .dots { display: flex; gap: 7px; flex: none; }
       .dots i { width: 12px; height: 12px; border-radius: 50%; display: block; }
-      .dots i:nth-child(1) { background: #c9ccc9; }
-      .dots i:nth-child(2) { background: #b7bbb7; }
-      .dots i:nth-child(3) { background: #a9ada9; }
+      .dots i:nth-child(1) { background: #ff5f57; }
+      .dots i:nth-child(2) { background: #febc2e; }
+      .dots i:nth-child(3) { background: #28c840; }
       .urlbar {
         flex: 1; display: flex; align-items: center; gap: 8px;
-        background: #fff; border: 1px solid #ccd1cc; border-radius: 999px;
-        padding: 7px 14px; font-size: clamp(.78rem, 2.6vw, .95rem); color: #33424f;
+        background: #0d0d0d; border: 1px solid #444; border-radius: 999px;
+        padding: 7px 14px; font-size: clamp(.78rem, 2.6vw, .95rem); color: #aab4be;
         white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
         box-shadow: inset 0 1px 3px rgba(0,0,0,.06);
       }
       .urlbar svg { flex: none; }
-      .reload { flex: none; color: #5a6a76; display: grid; place-items: center; width: 32px; height: 32px; }
+      .reload { flex: none; color: #888; display: grid; place-items: center; width: 32px; height: 32px; }
 
       .page {
         position: relative;
         padding: clamp(14px, 3vmin, 30px) clamp(16px, 4vmin, 44px) clamp(10px, 2vmin, 18px);
         overflow-y: auto;
         background:
-          radial-gradient(500px 200px at 85% 0%, rgba(255, 214, 130, .20), transparent 60%),
-          linear-gradient(180deg, #fffef9, #f6f4ec);
+          radial-gradient(500px 200px at 85% 0%, rgba(180, 40, 40, .18), transparent 60%),
+          radial-gradient(400px 300px at 15% 90%, rgba(30, 120, 60, .12), transparent 60%),
+          linear-gradient(180deg, #120f0f, #0a1510);
       }
 
       /* ---------- Cabecera de la e-card ---------- */
       .brandrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-      .brand { display: flex; align-items: center; gap: 10px; color: #177245; }
+      .brand { display: flex; align-items: center; gap: 10px; color: #5fd87f; }
       .brand .name { font-weight: 800; font-size: clamp(1.25rem, 4.5vw, 1.8rem); line-height: 1.02; letter-spacing: -.01em; }
       .brand .name span { display: block; }
 
@@ -123,23 +124,23 @@
       }
 
       h1 {
-        text-align: center; color: #173d63;
+        text-align: center; color: #e8d5c0;
         font-size: clamp(1.35rem, 5.2vw, 2.15rem);
         margin: clamp(8px, 1.6vmin, 16px) 0 4px; font-weight: 800; letter-spacing: -.01em;
       }
-      .sub { text-align: center; margin: 0 0 clamp(10px, 2vmin, 18px); color: #3c4a57; font-size: clamp(.88rem, 3vw, 1.02rem); }
-      .sub b { color: #b3261e; font-variant-numeric: tabular-nums; }
+      .sub { text-align: center; margin: 0 0 clamp(10px, 2vmin, 18px); color: #aaa; font-size: clamp(.88rem, 3vw, 1.02rem); }
+      .sub b { color: #ff6b6b; font-variant-numeric: tabular-nums; }
 
       .countdown { display: flex; justify-content: center; gap: clamp(8px, 2.4vmin, 18px); margin-bottom: clamp(12px, 2.4vmin, 22px); }
       .cd-box {
         width: clamp(74px, 20vmin, 118px);
-        background: linear-gradient(180deg, #ffffff, #dcebf7);
-        border: 1px solid #b9d2e8; border-radius: 16px;
-        box-shadow: 0 8px 16px rgba(23, 61, 99, .14), inset 0 -10px 14px rgba(140, 180, 220, .35);
+        background: linear-gradient(180deg, rgba(255,255,255,.1), rgba(229,56,59,.15));
+        border: 1px solid #444; border-radius: 16px;
+        box-shadow: 0 8px 16px rgba(0,0,0,.3), inset 0 -10px 14px rgba(229,56,59,.1);
         text-align: center; padding: 8px 4px 10px;
       }
-      .cd-box .lab { font-size: clamp(.58rem, 2vw, .72rem); letter-spacing: .14em; font-weight: 700; color: #40536b; }
-      .cd-box .num { font-size: clamp(1.7rem, 7vmin, 2.7rem); font-weight: 800; color: #173d63; line-height: 1.05; font-variant-numeric: tabular-nums; }
+      .cd-box .lab { font-size: clamp(.58rem, 2vw, .72rem); letter-spacing: .14em; font-weight: 700; color: #aaa; }
+      .cd-box .num { font-size: clamp(1.7rem, 7vmin, 2.7rem); font-weight: 800; color: #ff6b6b; line-height: 1.05; font-variant-numeric: tabular-nums; }
 
       .cta {
         display: block; margin: 0 auto; border: 0; cursor: pointer;
@@ -158,14 +159,14 @@
         50% { transform: scale(1.03); }
       }
 
-      .badges { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: clamp(10px, 2vmin, 16px); color: #2e4636; font-size: clamp(.8rem, 2.8vw, .95rem); font-weight: 600; }
+      .badges { display: flex; justify-content: center; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: clamp(10px, 2vmin, 16px); color: #8cbfa0; font-size: clamp(.8rem, 2.8vw, .95rem); font-weight: 600; }
       .badges .dotsep { opacity: .5; }
       .badges span { display: inline-flex; align-items: center; gap: 6px; }
 
       .fineprint {
         flex: none;
-        text-align: center; font-size: clamp(.68rem, 2.4vw, .8rem); color: #5a6a76;
-        padding: 8px 18px 12px; background: #eef0ec; border-top: 1px solid #dde1da;
+        text-align: center; font-size: clamp(.68rem, 2.4vw, .8rem); color: #777;
+        padding: 8px 18px 12px; background: rgba(0,0,0,.3); border-top: 1px solid #333;
         line-height: 1.45;
       }
 
@@ -174,14 +175,14 @@
       .loading { text-align: center; padding: clamp(18px, 5vmin, 44px) 0; }
       .spinner {
         width: 54px; height: 54px; margin: 0 auto 16px; border-radius: 50%;
-        border: 6px solid #dcebf7; border-top-color: #177245;
+        border: 6px solid #333; border-top-color: #e5383b;
         animation: spin 0.9s linear infinite;
       }
       @keyframes spin { to { transform: rotate(360deg); } }
-      .loadmsg { font-size: clamp(1rem, 3.6vw, 1.2rem); font-weight: 700; color: #173d63; min-height: 1.5em; margin: 0 0 14px; }
-      .bar { width: min(420px, 86%); height: 16px; margin: 0 auto; background: #e3e9e2; border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.12); }
+      .loadmsg { font-size: clamp(1rem, 3.6vw, 1.2rem); font-weight: 700; color: #e8d5c0; min-height: 1.5em; margin: 0 0 14px; }
+      .bar { width: min(420px, 86%); height: 16px; margin: 0 auto; background: #222; border-radius: 999px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,.12); }
       .bar i { display: block; height: 100%; width: 0%; border-radius: 999px; background: repeating-linear-gradient(45deg, #e5383b 0 14px, #2fae4e 14px 28px), linear-gradient(180deg, #e5383b, #c62828); background-color: #e5383b; transition: width .25s ease; }
-      .loadpct { margin-top: 8px; color: #5a6a76; font-weight: 700; font-variant-numeric: tabular-nums; }
+      .loadpct { margin-top: 8px; color: #aaa; font-weight: 700; font-variant-numeric: tabular-nums; }
 
       /* ---------- Sobre que se abre + tarjeta 3D ---------- */
       .reveal { text-align: center; }
@@ -240,10 +241,10 @@
         font-size: clamp(.86rem, 3vw, .98rem); line-height: 1.45;
       }
       .face.front { background: linear-gradient(160deg, #b91f26, #8f1218); color: #fff7ea; border: 2px solid #ffd94d; }
-      .face.back { background: linear-gradient(160deg, #fdf6df, #f7ead0); color: #43351a; transform: rotateY(180deg); border: 2px solid #c9a227; }
+      .face.back { background: linear-gradient(160deg, #1a2a1a, #0d1a0d); color: #e0d6cc; transform: rotateY(180deg); border: 2px solid #5fd87f; }
       .face .big { font-size: clamp(1.25rem, 4.6vw, 1.6rem); font-weight: 800; }
       .face .tap { font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; opacity: .75; font-weight: 700; margin-top: 4px; }
-      .flip-hint { margin: 2px 0 0; color: #5a6a76; font-size: .82rem; font-weight: 600; }
+      .flip-hint { margin: 2px 0 0; color: #999; font-size: .82rem; font-weight: 600; }
 
       /* ---------- Zona inferior: rasca + chat ---------- */
       .extras {
@@ -252,11 +253,11 @@
       }
       @media (max-width: 640px) { .extras { grid-template-columns: 1fr; } }
       .panel {
-        background: rgba(255,255,255,.75); border: 1px solid #e0e4dc; border-radius: 16px;
+        background: rgba(255,255,255,.07); border: 1px solid #333; border-radius: 16px;
         padding: 12px 14px; text-align: left;
-        box-shadow: 0 6px 14px rgba(23,61,99,.08);
+        box-shadow: 0 6px 14px rgba(0,0,0,.3);
       }
-      .panel h2 { margin: 0 0 8px; font-size: .95rem; color: #173d63; display: flex; align-items: center; gap: 7px; }
+      .panel h2 { margin: 0 0 8px; font-size: .95rem; color: #ff9a9a; display: flex; align-items: center; gap: 7px; }
 
       .scratchbox { position: relative; width: 100%; max-width: 320px; margin: 0 auto; border-radius: 12px; overflow: hidden; }
       .scratch-under {
@@ -271,22 +272,22 @@
         transition: opacity .6s ease;
       }
       #scratch.done { opacity: 0; pointer-events: none; }
-      .scratch-note { text-align: center; font-size: .78rem; color: #5a6a76; margin: 7px 0 0; }
+      .scratch-note { text-align: center; font-size: .78rem; color: #999; margin: 7px 0 0; }
 
       .chat { display: flex; flex-direction: column; gap: 8px; min-height: 120px; }
       .msg {
-        background: #fff; border: 1px solid #e2e6e0; border-radius: 14px 14px 14px 4px;
-        padding: 8px 12px; font-size: .92rem; color: #26343f; max-width: 92%;
-        box-shadow: 0 3px 8px rgba(0,0,0,.06);
+        background: rgba(255,255,255,.08); border: 1px solid #333; border-radius: 14px 14px 14px 4px;
+        padding: 8px 12px; font-size: .92rem; color: #e0d6cc; max-width: 92%;
+        box-shadow: 0 3px 8px rgba(0,0,0,.3);
         animation: pop .35s ease both;
       }
       @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(.96); } to { opacity: 1; transform: none; } }
       .typing { display: inline-flex; gap: 4px; align-items: center; padding: 10px 12px; }
-      .typing i { width: 7px; height: 7px; border-radius: 50%; background: #9db3a4; animation: blink 1s infinite; }
+      .typing i { width: 7px; height: 7px; border-radius: 50%; background: #5a7a64; animation: blink 1s infinite; }
       .typing i:nth-child(2) { animation-delay: .18s; }
       .typing i:nth-child(3) { animation-delay: .36s; }
       @keyframes blink { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-2px); } }
-      .chat-who { font-size: .78rem; font-weight: 700; color: #177245; margin-bottom: 2px; }
+      .chat-who { font-size: .78rem; font-weight: 700; color: #5fd87f; margin-bottom: 2px; }
 
       .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: clamp(14px, 3vmin, 24px); }
       .btn {
@@ -294,22 +295,22 @@
         font-weight: 800; font-size: .98rem; border-radius: 12px; padding: 11px 20px;
         border: 2px solid transparent; min-height: 2.75rem;
       }
-      .btn-again { background: #173d63; color: #fff; box-shadow: 0 8px 18px rgba(23,61,99,.3); }
+      .btn-again { background: #e5383b; color: #fff; box-shadow: 0 8px 18px rgba(229,56,59,.3); }
       .btn-again:active { transform: scale(.97); }
-      .btn-dl { background: #fff; color: #177245; border-color: #177245; }
+      .btn-dl { background: rgba(255,255,255,.08); color: #5fd87f; border-color: #5fd87f; }
       .btn-dl:active { transform: scale(.97); }
 
       /* Burbuja de chat inicial (como en la imagen) */
       #stage-trap { position: relative; padding-bottom: 54px; }
       .hello-bubble {
         position: absolute; left: clamp(12px, 3vmin, 28px); bottom: 12px;
-        background: #fff; border: 1px solid #e2e6e0; border-radius: 14px 14px 14px 4px;
-        padding: 8px 14px; font-size: .92rem; color: #26343f; font-weight: 600;
-        box-shadow: 0 6px 14px rgba(0,0,0,.10);
+        background: rgba(255,255,255,.1); border: 1px solid #444; border-radius: 14px 14px 14px 4px;
+        padding: 8px 14px; font-size: .92rem; color: #e0d6cc; font-weight: 600;
+        box-shadow: 0 6px 14px rgba(0,0,0,.3);
       }
       .hello-bubble::after {
         content: ""; position: absolute; left: 16px; bottom: -7px;
-        border: 8px solid transparent; border-top-color: #fff; border-left: 0;
+        border: 8px solid transparent; border-top-color: rgba(255,255,255,.1); border-left: 0;
       }
 
       @media (max-width: 480px) {
@@ -349,7 +350,7 @@
           <section class="stage" id="stage-trap">
             <div class="brandrow">
               <div class="brand">
-                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#177245" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5fd87f" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.4.6M4 6l.6 3.4M20 18l-3.4-.6m3.4.6-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/>
                 </svg>
                 <div class="name"><span>NorthPole</span><span>eCards</span></div>
@@ -392,7 +393,7 @@
             <div class="badges">
               <span><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="#2e9e4f"/><path d="M8.5 12l2.4 2.4L15.5 9.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>100% seguro</span>
               <span class="dotsep">·</span>
-              <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#2e4636" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18c6-1 14-6 16-14-8 0-14 4-16 10z"/><path d="M4 18c2-4 5-7 9-9"/></svg>Verificado por los elfos</span>
+              <span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5fd87f" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18c6-1 14-6 16-14-8 0-14 4-16 10z"/><path d="M4 18c2-4 5-7 9-9"/></svg>Verificado por los elfos</span>
             </div>
 
             <div class="hello-bubble" id="helloBubble">Hola, soy Papá Noel 🎅</div>
@@ -414,7 +415,7 @@
           <section class="stage reveal" id="stage-reveal" hidden>
             <div class="brandrow">
               <div class="brand">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#177245" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#5fd87f" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
                   <path d="M12 2v20M4 6l16 12M20 6L4 18M12 2l-2 3m2-3 2 3M12 22l-2-3m2 3 2-3M4 6l3.4.6M4 6l.6 3.4M20 18l-3.4-.6m3.4.6-.6-3.4M20 6l-3.4.6M20 6l-.6 3.4M4 18l3.4-.6M4 18l.6-3.4"/>
                 </svg>
                 <div class="name" style="font-size:1.25rem"><span>NorthPole</span><span>eCards</span></div>
