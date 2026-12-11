@@ -406,7 +406,7 @@ footer{color:#b79c91}
  .experience-hud{left:12px;top:62px;width:145px;padding:8px 9px}#musicBtn{right:12px;top:62px}
  main{padding:124px 18px 34px;max-width:640px}
  #page-inicio{display:none;min-height:auto;gap:0;align-items:stretch;padding-top:6px}
- #page-inicio.active{display:flex}
+ #page-inicio.active{display:flex;flex-direction:column}
  #page-inicio>.eyebrow{text-align:center;margin:0 0 12px;align-self:center}
  #page-inicio>h1{text-align:center;font-size:clamp(48px,12vw,76px);margin:0 0 14px;max-width:none}
  #page-inicio>.lead{text-align:center;margin:0 auto 8px;font-size:14px}
@@ -416,7 +416,7 @@ footer{color:#b79c91}
  .back-window{left:0;width:79%;top:19%}.target-window{width:69%;right:-1%;top:24%}
  .jack-cursor{left:calc(50% + 115px);top:calc(50% + 100px)}
  .jack-alert{left:0;bottom:7%;padding:9px 10px}.jack-alert small{font-size:9px}.jack-caption{right:0;bottom:1%;font-size:7px}
- #page-inicio>.card{display:flex;width:100%;margin-top:17px;padding:17px 15px;gap:14px}
+ #page-inicio>.card{display:flex;flex-direction:column;width:100%;margin-top:17px;padding:17px 15px;gap:14px}
  #page-inicio .term{width:100%;min-height:108px;font-size:11px;overflow-wrap:anywhere}
  #page-inicio .countdown{width:100%}.cd b{font-size:24px!important}.cd span{font-size:8px!important}
  #page-inicio .statusline{width:100%;flex-wrap:wrap}.chipstat{font-size:9px!important}
@@ -759,6 +759,60 @@ footer{color:#b79c91}
 
 <style id="mobile-responsive">
 /* ===== MOBILE RESPONSIVE OVERHAUL ===== */
+
+/* --- Structural mobile fix (520px) --- */
+@media (max-width:520px) {
+  html, body { overflow-x: hidden !important; }
+  main { max-width: 100vw !important; box-sizing: border-box !important; }
+  .page { max-width: 100% !important; overflow: visible !important; min-height: auto !important; }
+
+  /* MYTE toast constrained */
+  .myte-window { max-width: calc(100vw - 20px) !important; left: 10px !important; right: 10px !important; }
+  .toast { max-width: calc(100vw - 24px) !important; }
+
+  /* page-inicio: jack-stage smaller, card constrained */
+  .jack-stage { min-height: 340px !important; max-width: 100% !important; }
+  .jack-popup { width: min(280px, 72%) !important; }
+  .popup-title { font-size: 24px !important; }
+  .popup-main { padding: 14px 16px 12px !important; }
+  .popup-main p { font-size: 10px !important; }
+  .popup-gift { font-size: 34px !important; }
+  .jack-lure { padding: 11px 8px !important; font-size: 8px !important; gap: 10px !important; }
+  .popup-foot { font-size: 6px !important; }
+  .jack-cursor { display: none !important; }
+  .jack-alert { padding: 7px 8px !important; }
+  .jack-alert b { font-size: 7px !important; }
+  .jack-alert small { font-size: 7px !important; }
+  .alert-code { font-size: 6px !important; }
+  .jack-caption { display: none !important; }
+  .back-window { width: 72% !important; }
+  .target-window { width: 62% !important; }
+  .jw-content strong { font-size: 26px !important; }
+  .jw-ghost-button { width: 120px !important; padding: 8px !important; }
+
+  /* card section: force full width, no overflow */
+  #page-inicio > .card {
+    width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+    flex-direction: column !important; padding: 14px 12px !important; gap: 12px !important;
+  }
+  #page-inicio .term {
+    width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+    min-height: 90px !important; font-size: 10px !important; padding: 10px !important;
+    overflow-wrap: anywhere !important; word-break: break-word !important; overflow: hidden !important;
+  }
+  #page-inicio .countdown { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+  #page-inicio .statusline { width: 100% !important; max-width: 100% !important; flex-wrap: wrap !important; justify-content: center !important; }
+  .chipstat { font-size: 8px !important; padding: 5px 7px !important; }
+  #page-inicio .btnrow { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+  #page-inicio .hint { font-size: 9px !important; word-break: break-word !important; }
+
+  /* ASOC report button constrained */
+  .asoc-report-wrap { width: 100% !important; max-width: 100% !important; }
+  .asoc-report-btn { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+  .asoc-report-copy b { font-size: 11px !important; }
+  .asoc-report-copy em { font-size: 9px !important; }
+  .asoc-report-copy small { font-size: 8px !important; }
+}
 
 /* --- Global mobile fixes (480px and below) --- */
 @media (max-width:480px) {
