@@ -1034,6 +1034,50 @@ footer{color:#b79c91}
   .mail-decoy{padding-left:46px !important;}
 }
 </style>
+<style id="mobile-adaptation">
+/* ===== Adaptación móvil ===== */
+html,body{overflow-x:clip;max-width:100%}
+.toast:not(.show){visibility:hidden}
+.mail-prank,.sb-gate,.myte-alert,.asoc-modal{box-sizing:border-box}
+.mail-window,.sb-dialog,.asoc-dialog{max-width:100%;box-sizing:border-box}
+@media (max-width:760px){
+ /* HUD compacto en una línea para no tapar los títulos */
+ .experience-hud{top:calc(50px + env(safe-area-inset-top));left:12px;width:auto;display:flex;align-items:center;gap:8px;padding:6px 10px}
+ .experience-hud .hud-label,.experience-hud .hud-status{display:none}
+ .experience-hud #hudStep{font-size:15px;white-space:nowrap}
+ .experience-hud .hud-track{width:64px;margin:0}
+ #musicBtn{top:calc(46px + env(safe-area-inset-top))!important;width:44px;height:44px}
+ main{padding:100px 14px 30px!important;overflow-x:clip}
+ .page{min-width:0;max-width:100%}
+ .page>*{max-width:100%;min-width:0}
+ /* Portada: tarjeta en columna */
+ #page-inicio>.card{flex-direction:column;align-items:stretch;display:flex!important}
+ #page-inicio>.card>*{width:100%;grid-column:auto!important;grid-row:auto!important}
+ #page-inicio .term{min-height:96px;writing-mode:horizontal-tb}
+ #page-inicio .countdown{display:flex;gap:8px}
+ #page-inicio .statusline{display:flex;justify-content:center}
+ .asoc-report-wrap{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+ .asoc-report-btn{width:100%}
+ .asoc-report-note{text-align:center}
+ .jack-stage{overflow:visible;max-width:100%}
+ .jack-orbit,.orbit-b{max-width:100%}
+ /* Postal */
+ .postcard,.flip,.flip-inner{width:100%;max-width:100%;min-width:0}
+ .postcard>*{min-width:0}
+ .pc-text{overflow-wrap:anywhere}
+ .stamp{width:56px}
+ /* Botones táctiles */
+ .btn,.navbtn,.chip{min-height:44px}
+ .btnrow{flex-wrap:wrap}
+ .mail-prank,.sb-gate,.asoc-modal{padding:10px}
+ .mail-window,.sb-dialog{width:100%;max-height:calc(100svh - 20px)}
+}
+@media (max-width:380px){
+ main{padding:96px 10px 26px!important}
+ h1{font-size:clamp(34px,11vw,48px)!important}
+ .cd b{font-size:20px!important}
+}
+</style>
 </head>
 <body>
 <canvas id="snow"></canvas>
