@@ -17,11 +17,7 @@
         margin: 0;
         font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
         color: #f0e6d6;
-        background:
-          radial-gradient(600px 300px at 12% -5%, rgba(180, 130, 60, .2), transparent 60%),
-          radial-gradient(700px 340px at 88% -8%, rgba(180, 130, 60, .15), transparent 60%),
-          radial-gradient(900px 500px at 50% 115%, rgba(20, 60, 35, .4), transparent 60%),
-          linear-gradient(180deg, #0a1a10 0%, #0d2218 55%, #0f2a1c 100%);
+        background: #0a1a10 url('bg1.png') center top / cover no-repeat fixed;
         overflow-x: hidden;
       }
       #snow, #confetti {
@@ -104,11 +100,14 @@
         position: relative;
         padding: clamp(14px, 3vmin, 30px) clamp(16px, 4vmin, 44px) clamp(10px, 2vmin, 18px);
         overflow-y: auto;
-        background:
-          radial-gradient(500px 200px at 85% 0%, rgba(180, 120, 40, .1), transparent 60%),
-          radial-gradient(400px 300px at 15% 90%, rgba(20, 80, 40, .15), transparent 60%),
-          linear-gradient(180deg, #0c1e12, #071a0d);
+        background: url('bg2.png') center center / cover no-repeat;
       }
+      .page::before {
+        content: ""; position: absolute; inset: 0;
+        background: rgba(10, 26, 16, .55);
+        pointer-events: none; z-index: 0;
+      }
+      .page > * { position: relative; z-index: 1; }
 
       /* ---------- Cabecera de la e-card ---------- */
       .brandrow { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
