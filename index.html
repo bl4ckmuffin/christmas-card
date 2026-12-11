@@ -2030,8 +2030,6 @@ requestPage(location.hash.replace("#","") || "inicio", false);
   const openModal = () => {
     previousFocus = document.activeElement;
     modal.hidden = false;
-    teamsSound.currentTime = 0;
-    teamsSound.play().catch(() => {});
     document.body.style.overflow = 'hidden';
     window.requestAnimationFrame(() => dialog.focus());
   };
@@ -2155,6 +2153,8 @@ requestPage(location.hash.replace("#","") || "inicio", false);
     shownCount += 1;
     paint();
     modal.hidden = false;
+    teamsSound.currentTime = 0;
+    teamsSound.play().catch(() => {});
     dialog.style.left = `${Math.max(10, (innerWidth - dialog.offsetWidth) / 2)}px`;
     dialog.style.top = `${Math.max(10, (innerHeight - dialog.offsetHeight) / 2)}px`;
     dialog.style.transform = 'none';
