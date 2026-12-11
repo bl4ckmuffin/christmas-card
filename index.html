@@ -210,6 +210,57 @@
     .btnrow .btn{flex:1 1 100%; max-width:none;}
     .card{padding:18px 16px;}
   }
+
+  /* ---------- tema burdeos y oro (referencia de Maddii) ---------- */
+  body{
+    background:
+      radial-gradient(1000px 620px at 50% -12%, rgba(242,193,78,.16), transparent 58%),
+      radial-gradient(760px 520px at 88% 112%, rgba(242,193,78,.10), transparent 60%),
+      radial-gradient(760px 520px at 8% 104%, rgba(150,20,35,.35), transparent 62%),
+      linear-gradient(180deg,#5c0a14 0%,#43060f 42%,#2b0208 100%);
+  }
+  .star-spark{position:fixed; z-index:1; pointer-events:none; background:linear-gradient(180deg,#ffe9a8,#c99a2e);
+    clip-path:polygon(50% 0%,58% 38%,100% 50%,58% 62%,50% 100%,42% 62%,0% 50%,42% 38%);
+    filter:drop-shadow(0 0 6px rgba(242,193,78,.65)); animation:sparktw 2.8s ease-in-out infinite alternate;}
+  @keyframes sparktw{from{opacity:.25; transform:scale(.75) rotate(0deg);} to{opacity:1; transform:scale(1.1) rotate(12deg);}}
+  .eyebrow{color:#f2c14e;}
+  h1{color:#f8f1de;}
+  h1 .r{color:#ff5a63;}
+  h1 .g{color:#f2c14e;}
+  .lead{color:#f3e6cf;}
+  .card{
+    background:
+      radial-gradient(120% 90% at 50% 0%, rgba(255,255,255,.55), transparent 55%),
+      linear-gradient(180deg,#faf4e3,#f3e9d2);
+    border:1px solid rgba(201,154,46,.75);
+    border-radius:6px 22px 8px 24px;
+    box-shadow:0 26px 60px rgba(0,0,0,.55), 0 0 0 6px rgba(242,193,78,.07), inset 0 0 42px rgba(201,154,46,.10);
+    color:#33241a;
+  }
+  .card .hint{color:#7a6248;}
+  .term{background:#1d0a10; border-color:rgba(242,193,78,.35);}
+  .cd{background:#4a060d; border-color:rgba(242,193,78,.5);}
+  .cd b{color:#ffe9a8;} .cd span{color:#e8c9a8;}
+  .chipstat{background:rgba(74,6,13,.08); border-color:rgba(146,20,35,.35); color:#5c0a14;}
+  .chipstat i{color:#b3122a;}
+  .btn-ghost{background:transparent; border:1.5px solid #b3122a; color:#8f0d15;}
+  .btn-gold{background:linear-gradient(180deg,#ffe9a8,#e8b44a); color:#4a2c00;}
+  .btn-green{background:linear-gradient(180deg,#2e7d46,#1d5c31); color:#fff;}
+  .navbtn{border-color:rgba(242,193,78,.55); color:#f3e6cf; background:rgba(43,2,8,.35);}
+  footer{color:#e8c9a8;}
+  .env-back{background:linear-gradient(180deg,#c01830,#8f0d1d);}
+  .env-front .fold-b{background:linear-gradient(180deg,#b3122a,#7d0a18);}
+  .env-front .fold-l{background:linear-gradient(90deg,#c01830,#8f0d1d);}
+  .env-front .fold-r{background:linear-gradient(-90deg,#c01830,#8f0d1d);}
+  .env-flap{background:linear-gradient(180deg,#d92632,#a3161c);}
+  .env-addr{color:#ffe9a8;}
+  .env-caption{color:#f3e6cf;}
+  .chatbox{background:rgba(248,241,222,.96); border-color:rgba(201,154,46,.6);}
+  .bubble.santa{background:#fffdf6; border:1px solid rgba(201,154,46,.45);}
+  .bubble.me{background:#b3122a;}
+  .meter{background:rgba(248,241,222,.25);}
+  .scratch-wrap{border:1px solid rgba(201,154,46,.6);}
+  #musicBtn{background:rgba(43,2,8,.78); border-color:rgba(242,193,78,.6);}
 </style>
 </head>
 <body>
@@ -451,6 +502,18 @@ addEventListener("pointerdown", () => startMelody(), { once: true });
       orbs.forEach((o, i) => { o.style.transform = "translate(" + (dx * (10 + i * 8)) + "px," + (dy * (10 + i * 8)) + "px)"; });
     });
   }
+})();
+
+
+/* ---------- estrellas doradas ---------- */
+(function(){
+  const spots = [[6,12,34],[88,10,26],[16,30,18],[80,26,40],[8,52,22],[92,48,30],[20,72,16],[84,70,20],[12,88,26],[70,90,16],[48,6,14],[58,84,24]];
+  spots.forEach(([l,tp,s], i) => {
+    const el = document.createElement("div"); el.className = "star-spark";
+    el.style.left = l + "%"; el.style.top = tp + "%"; el.style.width = s + "px"; el.style.height = s + "px";
+    el.style.animationDelay = (i * .37) + "s";
+    document.body.appendChild(el);
+  });
 })();
 
 /* ---------- toast ---------- */
