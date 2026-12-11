@@ -267,59 +267,6 @@
   .stamp{width:66px; top:14px; right:14px;}
   .envelope{margin-top:78px;}
   @media (max-width:680px){ .envelope{margin-top:64px;} }
-
-  /* ---------- bola de nieve 3D ---------- */
-  .bokeh{position:fixed; border-radius:50%; pointer-events:none; z-index:0; filter:blur(14px);}
-  .script{font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive; font-weight:400;}
-  .globe-wrap{display:flex; flex-direction:column; align-items:center; margin:10px auto 4px; perspective:900px;}
-  .globe{position:relative; width:min(300px,78vw); aspect-ratio:1; border-radius:50%; cursor:pointer;
-    background:radial-gradient(circle at 32% 26%, rgba(255,255,255,.55) 0%, rgba(255,255,255,.12) 26%, rgba(255,255,255,.03) 55%, rgba(120,10,25,.12) 100%);
-    border:1px solid rgba(255,255,255,.35);
-    box-shadow:inset -26px -30px 54px rgba(43,2,8,.35), inset 14px 16px 34px rgba(255,255,255,.22), 0 30px 60px rgba(0,0,0,.55), 0 0 44px rgba(242,193,78,.14);
-    overflow:hidden; transform-style:preserve-3d; animation:globefloat 6s ease-in-out infinite alternate;}
-  .globe::after{content:""; position:absolute; left:12%; top:7%; width:34%; height:52%; border-radius:50%;
-    background:linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 70%); transform:rotate(18deg); pointer-events:none;}
-  @keyframes globefloat{from{transform:rotateY(-7deg) translateY(0);} to{transform:rotateY(7deg) translateY(-8px);}}
-  .globe.shake{animation:globeshake .7s ease;}
-  @keyframes globeshake{0%,100%{transform:rotate(0);} 20%{transform:rotate(-5deg) translateX(-6px);} 40%{transform:rotate(4deg) translateX(5px);} 60%{transform:rotate(-3deg);} 80%{transform:rotate(2deg);}}
-  .globe-scene{position:absolute; inset:0; display:flex; align-items:flex-end; justify-content:center;}
-  .globe-ground{position:absolute; left:-6%; right:-6%; bottom:-4%; height:24%; border-radius:50% 50% 0 0;
-    background:radial-gradient(ellipse at 50% 20%, #ffffff 0%, #eef3fb 55%, #d7e2f2 100%); box-shadow:inset 0 6px 12px rgba(255,255,255,.9);}
-  .mini-tree{position:relative; width:0; margin-bottom:16%; z-index:2;}
-  .mini-tree i{position:absolute; left:50%; transform:translateX(-50%); border-left:solid transparent; border-right:solid transparent; border-bottom:solid #1d5c31;}
-  .mini-tree .t1{bottom:52px; border-width:0 26px 40px;} .mini-tree .t2{bottom:30px; border-width:0 34px 44px;} .mini-tree .t3{bottom:6px; border-width:0 42px 48px;}
-  .mini-tree .trunk{position:absolute; left:50%; bottom:-4px; transform:translateX(-50%); width:10px; height:12px; background:#6b3a1f; border-radius:2px;}
-  .mini-tree .topstar{position:absolute; left:50%; bottom:88px; transform:translateX(-50%); color:#f2c14e; font-size:20px; text-shadow:0 0 10px rgba(242,193,78,.9);}
-  .mini-tree .dot{position:absolute; width:6px; height:6px; border-radius:50%; z-index:3;}
-  .globe-shield{position:absolute; right:17%; bottom:15%; width:56px; z-index:3; filter:drop-shadow(0 0 10px rgba(242,193,78,.55)); animation:shieldpulse 2.6s ease-in-out infinite alternate;}
-  @keyframes shieldpulse{from{transform:scale(1);} to{transform:scale(1.07);}}
-  .globe-snow{position:absolute; inset:0; z-index:4; pointer-events:none;}
-  .globe-snow i{position:absolute; top:-4%; background:#fff; border-radius:50%; opacity:.9; animation:gfall linear infinite;}
-  @keyframes gfall{to{transform:translateY(340px) translateX(14px);}}
-  .globe-base{width:min(330px,84vw); margin-top:-16px; text-align:center; padding:14px 10px 12px;
-    background:linear-gradient(180deg,#7a3b1e,#4a2110 55%,#331505); border-radius:12px 12px 18px 18px;
-    box-shadow:0 22px 44px rgba(0,0,0,.6), inset 0 2px 0 rgba(255,220,170,.35);}
-  .globe-base .plaque{display:inline-block; padding:5px 16px; border-radius:6px; color:#3a2400; font-weight:800; letter-spacing:.14em; font-size:12px;
-    background:linear-gradient(180deg,#ffe9a8,#d9a93a); box-shadow:inset 0 1px 0 #fff8, 0 3px 8px rgba(0,0,0,.4);}
-  .globe-base .plaque small{display:block; font-size:9.5px; letter-spacing:.3em; margin-top:2px;}
-  .globe-hint{text-align:center; color:#f3e6cf; font-size:13px; margin-top:10px; opacity:.85;}
-  h1.script{font-size:clamp(52px,13vw,84px); line-height:1.05; color:#fff7e6;
-    text-shadow:0 2px 0 rgba(0,0,0,.3), 0 0 26px rgba(242,193,78,.35);}
-  .shine{background:linear-gradient(100deg,#fff7e6 30%,#f2c14e 50%,#fff7e6 70%); background-size:220% 100%;
-    -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4.5s ease-in-out infinite;}
-  @keyframes shine{0%{background-position:120% 0;} 55%,100%{background-position:-120% 0;}}
-  .bubble{animation:bubbin .35s ease both;}
-  @keyframes bubbin{from{opacity:0; transform:translateY(10px) scale(.96);} to{opacity:1; transform:none;}}
-  .seal{animation:sealpulse 2.2s ease-in-out infinite;}
-  @keyframes sealpulse{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 0 0 rgba(242,193,78,.35);} 50%{box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 0 12px rgba(242,193,78,0);}}
-
-  /* ---------- pulido visual bola de nieve ---------- */
-  .globe::after{left:14%; top:9%; width:26%; height:40%;
-    background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.38), rgba(255,255,255,0) 72%);
-    filter:blur(5px); transform:rotate(16deg);}
-  h1.script{padding:0 46px; text-shadow:0 3px 0 rgba(0,0,0,.45), 0 0 30px rgba(242,193,78,.30), 0 10px 30px rgba(0,0,0,.5);}
-  .bokeh{filter:blur(22px); opacity:.8;}
-  .star-spark{opacity:.85;}
 </style>
 </head>
 <body>
@@ -333,25 +280,10 @@
   <!-- ============ 1 · LANDING ============ -->
   <section class="page" id="page-inicio">
     <div class="eyebrow">Hacking Accenture · Alerta navideña</div>
-    <h1 class="script"><span class="shine">Feliz Navidad</span></h1>
-    <div class="globe-wrap">
-      <div class="globe" id="globe" role="button" aria-label="Agitar la bola de nieve" tabindex="0">
-        <div class="globe-scene">
-          <div class="mini-tree"><i class="t3"></i><i class="t2"></i><i class="t1"></i><span class="trunk"></span><span class="topstar">★</span>
-            <span class="dot" style="left:-16px;bottom:18px;background:#ff5a63"></span><span class="dot" style="left:10px;bottom:26px;background:#f2c14e"></span>
-            <span class="dot" style="left:-6px;bottom:44px;background:#ffe9a8"></span><span class="dot" style="left:14px;bottom:52px;background:#ff5a63"></span>
-            <span class="dot" style="left:-20px;bottom:34px;background:#7be495"></span></div>
-          <svg class="globe-shield" viewBox="0 0 64 72" aria-hidden="true"><path d="M32 3 58 12v22c0 17-11 27-26 35C17 61 6 51 6 34V12Z" fill="#f2c14e" stroke="#8a5f10" stroke-width="2"/><path d="M32 9 52 16v18c0 13-8.5 21-20 27C20.5 55 12 47 12 34V16Z" fill="#5c0a14"/><rect x="24" y="30" width="16" height="13" rx="2.5" fill="#ffe9a8"/><path d="M27 30v-4a5 5 0 0 1 10 0v4" fill="none" stroke="#ffe9a8" stroke-width="3"/><circle cx="32" cy="36.5" r="2.2" fill="#5c0a14"/></svg>
-          <div class="globe-ground"></div>
-          <div class="globe-snow" id="globeSnow"></div>
-        </div>
-      </div>
-      <div class="globe-base"><span class="plaque">ACCENTURE<small>CYBERSECURITY</small></span></div>
-      <p class="globe-hint">Toca la bola para agitar la nieve ❄</p>
-    </div>
-    <div class="gift-scene"><div class="gift"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div></div>
+    <h1 class="serif"><span class="r">Feliz</span> Navidad <span class="g">2026</span></h1>
+    <div class="scene3d" aria-hidden="true"><div class="bauble-wrap"><div class="bauble"></div></div><div class="gift-scene"><div class="gift"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div></div>
     <p class="lead">Hacking Accenture ha detectado una felicitación entrante con destino a ti. Protocolo: abrirla página a página. Riesgo estimado: turrón.</p>
-    <div class="card tilt">
+    <div class="card">
       <div class="term mono" id="term" aria-live="polite"></div>
       <div class="countdown" aria-label="Cuenta atrás">
         <div class="cd"><b id="cdH">23</b><span>HORAS</span></div>
@@ -579,44 +511,9 @@ addEventListener("pointerdown", () => startMelody(), { once: true });
 })();
 
 
-
-/* ---------- bola de nieve: nieve interior y agitar ---------- */
-(function(){
-  const snow = document.getElementById("globeSnow");
-  const globe = document.getElementById("globe");
-  function flake(burst){
-    const f = document.createElement("i");
-    const s = 2 + Math.random()*4;
-    f.style.width = s+"px"; f.style.height = s+"px";
-    f.style.left = (Math.random()*96)+"%";
-    f.style.animationDuration = (burst? 1.1+Math.random() : 3.4+Math.random()*3.4)+"s";
-    f.style.animationDelay = burst? "0s" : (-Math.random()*5)+"s";
-    f.style.opacity = .55+Math.random()*.45;
-    snow.appendChild(f);
-    if (burst) setTimeout(()=>f.remove(), 2600);
-  }
-  for (let i=0;i<42;i++) flake(false);
-  function shake(){
-    globe.classList.remove("shake"); void globe.offsetWidth; globe.classList.add("shake");
-    for (let i=0;i<36;i++) flake(true);
-  }
-  globe.addEventListener("click", shake);
-  globe.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); shake(); } });
-  /* bokeh cálido de fondo */
-  const cols = ["rgba(242,193,78,.09)","rgba(255,122,89,.07)","rgba(255,233,168,.07)","rgba(217,38,50,.07)"];
-  for (let i=0;i<14;i++){
-    const b = document.createElement("div"); b.className = "bokeh";
-    const s = 34+Math.random()*80;
-    b.style.width = s+"px"; b.style.height = s+"px";
-    b.style.left = (Math.random()*100)+"%"; b.style.top = (Math.random()*100)+"%";
-    b.style.background = cols[i%cols.length];
-    document.body.appendChild(b);
-  }
-})();
-
 /* ---------- estrellas doradas ---------- */
 (function(){
-  const spots = [[4,10,26],[93,8,20],[3,34,16],[95,30,24],[4,58,20],[94,55,16],[5,82,22],[92,80,18],[10,95,14],[88,94,14]];
+  const spots = [[6,12,34],[88,10,26],[16,30,18],[80,26,40],[8,52,22],[92,48,30],[20,72,16],[84,70,20],[12,88,26],[70,90,16],[48,6,14],[58,84,24]];
   spots.forEach(([l,tp,s], i) => {
     const el = document.createElement("div"); el.className = "star-spark";
     el.style.left = l + "%"; el.style.top = tp + "%"; el.style.width = s + "px"; el.style.height = s + "px";
