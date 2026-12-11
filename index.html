@@ -312,6 +312,14 @@
   @keyframes bubbin{from{opacity:0; transform:translateY(10px) scale(.96);} to{opacity:1; transform:none;}}
   .seal{animation:sealpulse 2.2s ease-in-out infinite;}
   @keyframes sealpulse{0%,100%{box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 0 0 rgba(242,193,78,.35);} 50%{box-shadow:0 10px 22px rgba(0,0,0,.45), 0 0 0 12px rgba(242,193,78,0);}}
+
+  /* ---------- pulido visual bola de nieve ---------- */
+  .globe::after{left:14%; top:9%; width:26%; height:40%;
+    background:radial-gradient(ellipse at 50% 40%, rgba(255,255,255,.38), rgba(255,255,255,0) 72%);
+    filter:blur(5px); transform:rotate(16deg);}
+  h1.script{padding:0 46px; text-shadow:0 3px 0 rgba(0,0,0,.45), 0 0 30px rgba(242,193,78,.30), 0 10px 30px rgba(0,0,0,.5);}
+  .bokeh{filter:blur(22px); opacity:.8;}
+  .star-spark{opacity:.85;}
 </style>
 </head>
 <body>
@@ -595,10 +603,10 @@ addEventListener("pointerdown", () => startMelody(), { once: true });
   globe.addEventListener("click", shake);
   globe.addEventListener("keydown", e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); shake(); } });
   /* bokeh cálido de fondo */
-  const cols = ["rgba(242,193,78,.16)","rgba(255,122,89,.13)","rgba(255,233,168,.12)","rgba(217,38,50,.12)"];
+  const cols = ["rgba(242,193,78,.09)","rgba(255,122,89,.07)","rgba(255,233,168,.07)","rgba(217,38,50,.07)"];
   for (let i=0;i<14;i++){
     const b = document.createElement("div"); b.className = "bokeh";
-    const s = 40+Math.random()*130;
+    const s = 34+Math.random()*80;
     b.style.width = s+"px"; b.style.height = s+"px";
     b.style.left = (Math.random()*100)+"%"; b.style.top = (Math.random()*100)+"%";
     b.style.background = cols[i%cols.length];
@@ -608,7 +616,7 @@ addEventListener("pointerdown", () => startMelody(), { once: true });
 
 /* ---------- estrellas doradas ---------- */
 (function(){
-  const spots = [[6,12,34],[88,10,26],[16,30,18],[80,26,40],[8,52,22],[92,48,30],[20,72,16],[84,70,20],[12,88,26],[70,90,16],[48,6,14],[58,84,24]];
+  const spots = [[4,10,26],[93,8,20],[3,34,16],[95,30,24],[4,58,20],[94,55,16],[5,82,22],[92,80,18],[10,95,14],[88,94,14]];
   spots.forEach(([l,tp,s], i) => {
     const el = document.createElement("div"); el.className = "star-spark";
     el.style.left = l + "%"; el.style.top = tp + "%"; el.style.width = s + "px"; el.style.height = s + "px";
