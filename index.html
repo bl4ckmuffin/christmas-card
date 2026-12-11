@@ -11,6 +11,8 @@
   }
   *{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
   html,body{height:100%;}
+  html{scrollbar-width:none; -ms-overflow-style:none;}
+  html::-webkit-scrollbar, body::-webkit-scrollbar, *::-webkit-scrollbar{width:0; height:0; display:none;}
   body{font-family:Arial,Helvetica,sans-serif; color:#eef2fb; overflow-x:hidden;
     background:
       radial-gradient(900px 520px at 85% -10%, rgba(232,180,74,.18), transparent 60%),
@@ -29,6 +31,8 @@
   .progress{flex:1; height:8px; background:rgba(255,255,255,.12); border-radius:99px; overflow:hidden;}
   .progress i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--green),var(--gold),var(--red)); transition:width .5s ease;}
   .pageno{font-size:12px; color:var(--mut); white-space:nowrap;}
+  .musicbtn{flex:none; width:30px; height:30px; display:grid; place-items:center; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); border-radius:999px; color:#fff; font-size:14px; line-height:1; cursor:pointer; padding:0;}
+  .musicbtn:active{transform:scale(.92);}
 
   /* ---------- pages ---------- */
   main{position:relative; z-index:2; max-width:760px; margin:0 auto; padding:92px 16px 40px;}
@@ -93,6 +97,7 @@
   /* ---------- postcard ---------- */
   .postcard{position:relative; display:grid; grid-template-columns:1.05fr .95fr; background:#fffdf6; color:var(--ink);
     border-radius:16px; overflow:hidden; box-shadow:0 30px 70px rgba(0,0,0,.55); margin-top:20px; padding:10px; gap:10px;}
+  .postcard>*{min-width:0;}
   .flip{position:relative; min-height:470px; perspective:1200px; cursor:pointer; border-radius:10px;}
   .flip-inner{position:absolute; inset:0; transform-style:preserve-3d; transition:transform .8s ease;}
   .flip.flipped .flip-inner{transform:rotateY(180deg);}
@@ -155,12 +160,17 @@
   .toast.show{transform:translate(-50%,0);}
   footer{position:relative; z-index:2; text-align:center; padding:10px 14px 26px; font-size:12.5px; color:#8fa3c4;}
   @media (max-width:680px){
-    main{padding-top:100px;}
+    main{padding:84px 14px 20px;}
+    .page{min-height:calc(100dvh - 148px);}
+    h1{font-size:clamp(32px,8.5vw,46px);}
+    .lead{font-size:15px;}
     .postcard{grid-template-columns:1fr;}
-    .flip{min-height:300px; aspect-ratio:4/3;}
-    .pc-text{padding:24px 20px 20px;}
+    .postcard>*{min-width:0;}
+    .flip{min-height:0; aspect-ratio:4/3;}
+    .pc-text{padding:22px 20px 18px;}
     .btnrow .btn{flex:1 1 100%; max-width:none;}
     .card{padding:18px 16px;}
+    footer{padding:8px 14px 16px; font-size:11.5px;}
   }
 </style>
 </head>
@@ -173,6 +183,7 @@
     <div class="brand">Hacking Accenture</div>
     <div class="progress"><i id="progressBar"></i></div>
     <div class="pageno" id="pageNo">1/6</div>
+    <button class="musicbtn" id="musicBtn" aria-label="Música de fondo" title="Música navideña">🔊</button>
   </div>
 </header>
 
@@ -661,6 +672,66 @@ $("restartBtn").addEventListener("click", () => {
   goTo("inicio");
   toast("Tarjeta reiniciada");
 });
+
+/* ---------- música navideña (Jingle Bells · WebAudio) ---------- */
+let audioCtx = null, masterGain = null, musicOn = true, musicStarted = false, melodyTimer = null;
+const NOTE = { C5:523.25, D5:587.33, E5:659.25, F5:698.46, G5:783.99 };
+const MELODY = [
+  ["E5",1],["E5",1],["E5",2],  ["E5",1],["E5",1],["E5",2],
+  ["E5",1],["G5",1],["C5",1],["D5",1],["E5",4],
+  ["F5",1],["F5",1],["F5",1],["F5",1],  ["F5",1],["E5",1],["E5",1],["E5",.5],["E5",.5],
+  ["E5",1],["D5",1],["D5",1],["E5",1],  ["D5",2],["G5",2],  ["REST",2]
+];
+const BEAT = 0.34;
+function ensureAudio(){
+  if (audioCtx) return;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return;
+  audioCtx = new AC();
+  masterGain = audioCtx.createGain();
+  masterGain.gain.value = musicOn ? 0.085 : 0;
+  masterGain.connect(audioCtx.destination);
+}
+function playNote(freq, start, dur){
+  const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+  o.type = "triangle"; o.frequency.value = freq;
+  o.connect(g); g.connect(masterGain);
+  const atk = 0.015, rel = Math.min(0.14, dur * 0.4);
+  g.gain.setValueAtTime(0, start);
+  g.gain.linearRampToValueAtTime(1, start + atk);
+  g.gain.setValueAtTime(1, Math.max(start + atk, start + dur - rel));
+  g.gain.linearRampToValueAtTime(0, start + dur);
+  o.start(start); o.stop(start + dur + 0.03);
+}
+function scheduleMelody(){
+  if (!audioCtx) return;
+  let t = audioCtx.currentTime + 0.12;
+  const t0 = t;
+  MELODY.forEach(([n, b]) => { const d = b * BEAT; if (n !== "REST") playNote(NOTE[n], t, d * 0.92); t += d; });
+  melodyTimer = setTimeout(scheduleMelody, (t - t0 + 0.3) * 1000);
+}
+function startMusic(){
+  ensureAudio();
+  if (!audioCtx) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (!musicStarted){ musicStarted = true; scheduleMelody(); }
+}
+function setMusic(on){
+  musicOn = on;
+  if (masterGain && audioCtx) masterGain.gain.setTargetAtTime(on ? 0.085 : 0, audioCtx.currentTime, 0.05);
+  const btn = $("musicBtn"); if (btn) btn.textContent = on ? "🔊" : "🔇";
+}
+$("musicBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  if (!musicStarted){ startMusic(); setMusic(true); }
+  else setMusic(!musicOn);
+});
+function globalStart(e){
+  if (e.target.closest && e.target.closest("#musicBtn")) return;
+  startMusic();
+  window.removeEventListener("pointerdown", globalStart);
+}
+window.addEventListener("pointerdown", globalStart);
 
 /* ---------- init ---------- */
 goTo(location.hash.replace("#","") || "inicio", false);
