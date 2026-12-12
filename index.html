@@ -2576,10 +2576,10 @@ requestPage(location.hash.replace("#","") || "inicio", false);
     });
     phraseTimers.forEach(clearTimeout); phraseTimers = [];
     items.forEach((el,i)=>{
-      const showAt = 600 + i*5400;
+      const showAt = 600 + i*7200;
       phraseTimers.push(setTimeout(()=>{ el.style.opacity='1'; }, showAt));
       if(i < items.length-1){
-        phraseTimers.push(setTimeout(()=>{ el.style.opacity='0'; }, showAt + 3600));
+        phraseTimers.push(setTimeout(()=>{ el.style.opacity='0'; }, showAt + 5400));
       }
     });
     if(status) status.textContent='Mensaje final · cada parte aparece poco a poco. Léelo con calma. ❤️';
@@ -3196,6 +3196,13 @@ document.getElementById('asocSubmitBtn')?.addEventListener('click', () => {
 <style id="approval-bigger">
 .finale-approval{font-size:clamp(16px,2.4vw,21px) !important;line-height:1.5 !important;}
 .finale-approval span{font-size:1.15em !important;}
+</style>
+<style id="approval-check-fix">
+.finale-approval{display:flex !important;align-items:center !important;justify-content:center !important;gap:12px !important;flex-wrap:wrap !important;}
+.finale-approval span{
+  flex:0 0 auto !important;width:1.5em !important;height:1.5em !important;
+  font-size:.72em !important;line-height:1 !important;
+}
 </style>
 </body>
 </html>
