@@ -3437,5 +3437,36 @@ document.getElementById('asocSubmitBtn')?.addEventListener('click', () => {
   color:#f0d59a !important;letter-spacing:.01em !important;
 }
 </style>
+<script id="guided-unlock-js">
+(() => {
+  // Experiencia guiada en la pantalla principal:
+  // 1) caja de regalo 🎁  2) RECLAMAR MI REGALO  3) Abrir mi tarjeta
+  const gift = document.getElementById('giftBtn');
+  const lure = document.getElementById('jackLure');
+  const open = document.getElementById('openCardBtn');
+  if (!lure || !open) return;
+  const hint = document.createElement('p');
+  hint.id = 'guidedHint';
+  hint.style.cssText = 'text-align:center;color:#ffe2a8;font-size:15px;font-weight:700;margin:16px auto 0;';
+  open.after(hint);
+  const lock = (btn, locked) => {
+    btn.disabled = locked;
+    btn.style.opacity = locked ? '.35' : '';
+    btn.style.filter = locked ? 'grayscale(.7)' : '';
+    btn.style.pointerEvents = locked ? 'none' : '';
+  };
+  let step = 0;
+  const apply = () => {
+    lock(lure, step < 1);
+    lock(open, step < 2);
+    hint.textContent = step === 0 ? '👇 Empieza por la caja de regalo 🎁 de la esquina'
+      : step === 1 ? '👆 Ahora prueba a reclamar tu regalo… si te atreves'
+      : '🎄 Ya puedes abrir tu tarjeta';
+  };
+  gift?.addEventListener('click', () => { if (step === 0) { step = 1; apply(); } });
+  lure.addEventListener('click', () => { if (step === 1) { step = 2; apply(); } });
+  apply();
+})();
+</script>
 </body>
 </html>
