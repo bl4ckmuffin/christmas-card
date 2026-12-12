@@ -2031,10 +2031,10 @@ addEventListener("resize", () => {
 /* ---------- chat ---------- */
 const chatBox = $("chatBox"), chipsEl = $("chips");
 const QA = [
-  {q: "¿Y los 500 €?", a: "Era un señuelo, como en los buenos ejercicios de concienciación. El premio de verdad es esta felicitación… y el turrón que sobre."},
-  {q: "¿Un consejo de seguridad?", a: "Activa el MFA en todo, desconfía de los correos con prisas y verifica el remitente. Y nunca despliegues en viernes sin plan de vuelta atrás."},
-  {q: "¿Qué tal el departamento?", a: "Tranquilo: 0 incidentes, 128 elfos de guardia y un reno que insiste en usar «password123». Ya lo hemos rotado."},
-  {q: "¡Feliz Navidad!", a: "¡Jo, jo, jo! Feliz Navidad para ti también. Que tu único incidente sea quedarte sin turrón."}
+  {q: "¿Y los 500 €?", a: "jo jo jo, eso era el cebo. si te sirve de consuelo, a mí tampoco me han pagado el trineo todavía"},
+  {q: "¿Un consejo de seguridad?", a: "mfa en todo, y si un correo te mete prisa, sospecha. ah, y ni se te ocurra desplegar un viernes, que luego el finde lo pagas tú"},
+  {q: "¿Qué tal el departamento?", a: "pues mira, tranquilo. cero incidentes y solo un reno empeñado en usar password123. ya se lo hemos cambiado, no te preocupes"},
+  {q: "¡Feliz Navidad!", a: "jo jo jo, igualmente. come turrón sin miedo, que en enero ya lloraremos"}
 ];
 function addBubble(text, who){
   const d = document.createElement("div");
@@ -3405,6 +3405,29 @@ document.getElementById('asocSubmitBtn')?.addEventListener('click', () => {
   });
   window.addEventListener('experience:pagechange', e => {
     if (e.detail?.page !== 'sobre') stop();
+  });
+})();
+</script>
+<script id="final-message-lock-js">
+(() => {
+  // El mensaje final es obligatorio: botones bloqueados hasta que acaba.
+  let lockTimer = null;
+  const setLocked = locked => {
+    document.querySelectorAll('#page-final button, #giftBtn').forEach(b => {
+      b.disabled = locked;
+      b.style.opacity = locked ? '.4' : '';
+      b.style.pointerEvents = locked ? 'none' : '';
+    });
+  };
+  window.addEventListener('experience:pagechange', e => {
+    clearTimeout(lockTimer);
+    if (e.detail?.page === 'final') {
+      setLocked(true);
+      // 6 frases: la última entra a los ~37 s; se desbloquea al terminar de leerse.
+      lockTimer = setTimeout(() => setLocked(false), 54000);
+    } else {
+      setLocked(false);
+    }
   });
 })();
 </script>
