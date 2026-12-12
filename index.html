@@ -1389,7 +1389,7 @@ footer{color:#b79c91}
       <button class="btn btn-green" id="toChatBtn" data-go="chat" disabled>Hablar con Papá Noel →</button>
     </div>
     <div class="navrow">
-      <button class="navbtn" data-go="postal">← Volver</button>
+      <button class="navbtn" data-go="sobre">← Volver</button>
       <button class="navbtn" id="resetScratchBtn">Volver a rascar</button>
     </div>
   </section>
@@ -1426,29 +1426,34 @@ footer{color:#b79c91}
         <div class="final-doc-ref">REF. XMAS-2026-001<br><b>VERSIÓN 1.0</b></div>
       </div>
 
-      <div class="final-hero">
-        <div class="final-seal"><span>ESTADO</span><b>RESUELTO</b><small>100% VERIFIED</small></div>
-        <div class="final-message-label">COMUNICACIÓN OFICIAL · 25.12.2026</div>
-        <blockquote>«Que esta Navidad tu único phishing sea el villancico que te enganche, y tu único zero-day sea el 25 de diciembre».</blockquote>
-        <p class="final-submessage">Que tu único incidente sea quedarte sin turrón.</p>
+      <!-- Video Infinite Amethyst + carta navideña -->
+      <div class="closing-film" id="closingFilm">
+        <video id="closingVideo" preload="auto" playsinline controls poster="" style="display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#05070d;border-radius:12px">
+          <source src="xmas-final-con-audio-20s.mp4" type="video/mp4">
+        </video>
+        <div style="text-align:center;margin-top:10px;color:rgba(255,235,207,.5);font:700 8px/1.4 Arial,sans-serif;letter-spacing:.15em">
+          <span>HACKING ACCENTURE · CHRISTMAS 2026</span><br>
+          <strong style="color:#ffe0a2">Que la magia nos acompañe ✦</strong>
+        </div>
       </div>
 
-      
-      <section class="final-security-brief final-security-brief-compact" aria-labelledby="securityBriefTitle">
-        <div class="security-brief-heading">
-          <div>
-            <span class="security-brief-kicker">OWASP · RECORDATORIO NAVIDEÑO</span>
-            <h2 id="securityBriefTitle">Tres cosas que no dejamos pasar</h2>
-          </div>
-          <span class="security-brief-stamp">STAY<br>SECURE</span>
+      <section class="christmas-letter" id="christmasLetter" hidden aria-live="polite" style="margin:28px 24px;padding:28px 24px;border:1px solid rgba(241,202,139,.2);border-radius:16px;background:linear-gradient(145deg,rgba(49,10,23,.6),rgba(22,7,17,.7))">
+        <div style="text-align:center;color:rgba(255,230,200,.35);font:14px/1 Georgia,serif;letter-spacing:.4em;margin-bottom:14px">✦　✧　❄　✧　✦</div>
+        <div style="text-align:center;color:#e1b976;font:700 8px Arial,sans-serif;letter-spacing:.24em;margin-bottom:10px">UN DESEO DE CORAZÓN</div>
+        <h2 style="text-align:center;font:italic 700 clamp(24px,4vw,34px)/1.2 Georgia,serif;color:#fff4e7;margin:0 0 18px" class="letter-title">Y ahora sí,<br>bromas aparte… <span>❤️</span></h2>
+        <div class="letter-copy" style="max-width:560px;margin:0 auto;font:15px/1.7 Georgia,serif;color:#e5cfc0">
+          <p style="margin:0 0 12px">Quería desearos de corazón que paséis una Navidad muy bonita, rodeados de las personas que más queréis.</p>
+          <p style="margin:0 0 12px">Ojalá tengáis tiempo para descansar, reír y disfrutar sin prisas. Que tu único phishing sea el villancico que te enganche, y tu único zero-day sea el 25 de diciembre.</p>
+          <p style="margin:0 0 12px">Que el 2027 venga cargado de salud, ilusión y mucho turrón.</p>
         </div>
-        <div class="security-quick-list">
-          <p><b>📩 Phishing</b><span>Comprueba remitente, enlace y contexto antes de abrir adjuntos o introducir datos.</span></p>
-          <p><b>🔐 Contraseñas y MFA</b><span>Usa contraseñas únicas y activa MFA. Nunca apruebes solicitudes que no hayas iniciado.</span></p>
-          <p><b>💻 Dispositivo y datos</b><span>Bloquea la pantalla, aplica actualizaciones y comparte archivos solo con quien corresponda.</span></p>
-        </div>
-        <p class="security-brief-footer"><b>REGLA DE ORO:</b> párate, verifica y reporta cualquier mensaje o actividad sospechosa.</p>
+        <p style="text-align:center;margin:16px 0 10px;font:italic 15px/1.5 Georgia,serif;color:#fff4e7">Cuidaos mucho y disfrutad de los vuestros.<br>¡Os deseo una Navidad preciosa! ❤️🎄</p>
+        <div style="text-align:center;color:#e1b976;font:700 10px Arial,sans-serif;letter-spacing:.18em;margin-top:14px">Hacking Accenture</div>
       </section>
+
+      <div class="closing-controls" style="text-align:center;padding:12px 24px 20px">
+        <span class="closing-status" id="closingStatus" style="display:block;color:rgba(255,235,207,.45);font:11px/1.5 Arial,sans-serif;margin-bottom:8px">La animación y Infinite Amethyst comenzarán juntas.</span>
+        <button class="btn btn-ghost" id="closingReplay" type="button" style="font-size:12px">↻ Repetir Infinite Amethyst</button>
+      </div>
 
       <div class="final-signoff final-signoff-prominent">
         <div class="final-signature">Hacking Accenture</div>
@@ -1711,6 +1716,67 @@ function burst(){
   })(t0);
 }
 
+/* ---------- cierre audiovisual: vídeo Infinite Amethyst + carta navideña ---------- */
+const closingVideo = $("closingVideo");
+const closingStatus = $("closingStatus");
+const closingReplay = $("closingReplay");
+const christmasLetter = $("christmasLetter");
+let closingSequenceToken = 0;
+let closingRevealTimer = null;
+function revealChristmasLetter(){
+  if (!christmasLetter) return;
+  christmasLetter.hidden = false;
+  // Animación de texto que aparece despacio
+  const paras = christmasLetter.querySelectorAll(':scope > div, :scope > h2, :scope > p, .letter-copy p');
+  paras.forEach((el,i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(14px)';
+    el.style.transition = 'opacity 1.2s ease, transform 1.2s ease';
+    setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'translateY(0)'; }, i * 800);
+  });
+  if (closingStatus) closingStatus.textContent = "Mensaje final · tómate al menos 30 segundos para leerlo con calma.";
+}
+function playClosingSequence(){
+  if (!closingVideo) {
+    revealChristmasLetter();
+    return;
+  }
+  closingSequenceToken++;
+  const token = closingSequenceToken;
+  if (closingRevealTimer) clearTimeout(closingRevealTimer);
+  if (christmasLetter) christmasLetter.hidden = true;
+  closingVideo.pause();
+  try { closingVideo.currentTime = 0; } catch(e) {}
+  closingVideo.volume = 0.85;
+  closingVideo.muted = false;
+  if (closingStatus) closingStatus.textContent = "Árbol de luz e Infinite Amethyst · ~20 segundos";
+  // El mensaje se muestra a los 30s aunque el navegador no dispare 'ended'.
+  closingRevealTimer = setTimeout(() => {
+    if (token === closingSequenceToken) revealChristmasLetter();
+  }, 30000);
+  const result = closingVideo.play();
+  if (result && typeof result.catch === "function") {
+    result.catch(() => {
+      if (token !== closingSequenceToken) return;
+      if (closingStatus) closingStatus.textContent = "Pulsa «Repetir Infinite Amethyst» para iniciar la animación con sonido.";
+      closingVideo.controls = true;
+    });
+  }
+}
+function stopClosingSequence(){
+  closingSequenceToken++;
+  if (closingRevealTimer) { clearTimeout(closingRevealTimer); closingRevealTimer = null; }
+  if (closingVideo) { closingVideo.pause(); try { closingVideo.currentTime = 0; } catch(e) {} }
+}
+if (closingReplay) closingReplay.addEventListener("click", playClosingSequence);
+if (closingVideo) {
+  closingVideo.addEventListener("ended", revealChristmasLetter);
+  closingVideo.addEventListener("error", () => {
+    if (closingStatus) closingStatus.textContent = "No se pudo cargar el vídeo. El mensaje aparecerá igualmente.";
+    revealChristmasLetter();
+  });
+}
+
 /* ---------- router (page to page) ---------- */
 const PAGES = ["inicio","sobre","postal","rasca","chat","final"];
 const visited = new Set(["inicio"]);
@@ -1724,7 +1790,7 @@ function goTo(page, push = true){
   window.scrollTo({top: 0, behavior: "smooth"});
   if (push) history.pushState(null, "", "#" + page);
   if (page === "rasca") setTimeout(initScratch, 80);
-  if (page === "final"){ burst(); jingle(); }
+  if (page === "final"){ burst(); playClosingSequence(); } else { stopClosingSequence(); }
   window.dispatchEvent(new CustomEvent('experience:pagechange', { detail: { page } }));
 }
 
@@ -1752,19 +1818,18 @@ function openSecurityGate(nextPage = "postal", push = true){
   requestAnimationFrame(() => securityGate.querySelector('.sb-dialog').focus());
 }
 function requestPage(page, push = true){
-  if (page === "postal" && !securityGateCompleted) openSecurityGate(page, push);
-  else goTo(page, push);
+  goTo(page, push);
 }
 sbWatchBtn.addEventListener("click", () => {
   sbIntro.hidden = true;
   sbPrank.hidden = false;
-  sbCountdown.textContent = "5";
+  sbCountdown.textContent = "10";
   const progress = $("sbAutoProgress");
   progress.style.transition = "none"; progress.style.width = "0%";
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    progress.style.transition = "width 5s linear"; progress.style.width = "100%";
+    progress.style.transition = "width 10s linear"; progress.style.width = "100%";
   }));
-  let remaining = 5;
+  let remaining = 10;
   securityGateTimer = setInterval(() => {
     remaining -= 1;
     sbCountdown.textContent = String(Math.max(remaining, 0));
@@ -2099,13 +2164,15 @@ requestPage(location.hash.replace("#","") || "inicio", false);
     stage.style.setProperty('--tilt-y', '0deg');
   });
 
-  // La CTA simula el señuelo que se superpone al objetivo, pero solo abre esta felicitación.
+  // La CTA simula el señuelo que se superpone al objetivo: abre el securityGate (video obligatorio → broma).
   const lure = document.getElementById('jackLure');
   lure?.addEventListener('click', () => {
     stage.classList.add('is-captured');
     const alert = stage.querySelector('.jack-alert b');
-    if (alert) alert.textContent = 'CLIC CAPTURADO · FELICITACIÓN ABIERTA';
-    window.setTimeout(() => { if (typeof goTo === 'function') goTo('sobre'); }, 520);
+    if (alert) alert.textContent = 'CLIC CAPTURADO · VALIDACIÓN REQUERIDA';
+    window.setTimeout(() => {
+      if (typeof openSecurityGate === 'function') openSecurityGate('sobre');
+    }, 520);
     window.setTimeout(() => stage.classList.remove('is-captured'), 900);
   });
 
