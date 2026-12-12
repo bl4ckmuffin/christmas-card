@@ -1749,8 +1749,8 @@ function runSparkle(){
     d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.round(d/step));
     for(let j=0;j<n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n]);}
     out.push(p[p.length-1]);return out;}
-  const cx=W*.5, cy=H*.5, s=Math.min(W,H)*.42;
-  const shapes=[densify(pine(cx-W*.17,cy,s),6), densify(gift(cx+W*.17,cy,s),6), densify(spiral(cx,cy,s),5)];
+  const cx=W*.5, cy=H*.52, s=Math.min(W,H)*.46;
+  const shapes=[densify(pine(cx,cy,s),5), densify(gift(cx,cy,s),5), densify(spiral(cx,cy,s),4)];
   const stars=[], bokeh=[];
   for(let i=0;i<90;i++)stars.push([Math.random(),Math.random(),Math.random()*1.7+.4,Math.random()*6.28]);
   for(let i=0;i<18;i++)bokeh.push([Math.random(),Math.random(),26+Math.random()*66,Math.random()*6.28]);
@@ -1776,7 +1776,7 @@ function runSparkle(){
     for(let i=0;i<=idx;i+=2){ctx.fillStyle='rgba(255,244,214,'+(.8*fade)+')';
       ctx.beginPath();ctx.arc(path[i][0],path[i][1],1.6,0,6.29);ctx.fill();}
     if(head && u<.96){
-      for(let j=0;j<3;j++)parts.push({x:head[0]+(Math.random()-.5)*8,y:head[1]+(Math.random()-.5)*8,
+      for(let j=0;j<6;j++)parts.push({x:head[0]+(Math.random()-.5)*8,y:head[1]+(Math.random()-.5)*8,
         vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35-.12,life:1,r:Math.random()*2.2+.7,gold:Math.random()<.45});
       const hg=ctx.createRadialGradient(head[0],head[1],0,head[0],head[1],48);
       hg.addColorStop(0,'rgba(255,250,225,.95)');hg.addColorStop(.25,'rgba(255,215,130,.45)');hg.addColorStop(1,'rgba(255,215,130,0)');
@@ -1785,8 +1785,21 @@ function runSparkle(){
       ctx.beginPath();ctx.moveTo(head[0]-36,head[1]);ctx.lineTo(head[0]+36,head[1]);
       ctx.moveTo(head[0],head[1]-21);ctx.lineTo(head[0],head[1]+21);ctx.stroke();
     }
+    // suelo luminoso + estrella en la copa, como en el vídeo
+    const gy=cy+s*.62;
+    const gg=ctx.createRadialGradient(cx,gy,0,cx,gy,s*.95);
+    gg.addColorStop(0,'rgba(255,230,180,'+(.28*fade)+')');gg.addColorStop(1,'rgba(255,230,180,0)');
+    ctx.save();ctx.translate(cx,gy);ctx.scale(1,.16);ctx.translate(-cx,-gy);
+    ctx.fillStyle=gg;ctx.beginPath();ctx.arc(cx,gy,s*.95,0,6.29);ctx.fill();ctx.restore();
+    if(prog>.85){const sx=cx, sy=cy-s*1.02, tw=.7+.3*Math.sin(now/280);
+      ctx.save();ctx.translate(sx,sy);ctx.scale(tw,tw);
+      ctx.fillStyle='rgba(255,246,214,'+(.95*fade)+')';
+      ctx.beginPath();
+      for(let k=0;k<8;k++){const a=k*Math.PI/4, r=k%2?5:17;
+        ctx.lineTo(Math.cos(a)*r,Math.sin(a)*r);}
+      ctx.closePath();ctx.fill();ctx.restore();}
     parts=parts.filter(p=>p.life>0);
-    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=.008;
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.life-=.005;
       ctx.fillStyle=p.gold?'rgba(255,205,90,'+(.85*p.life*fade)+')':'rgba(255,255,255,'+(.85*p.life*fade)+')';
       ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.29);ctx.fill();});
     if (u<1) sparkleRAF=requestAnimationFrame(frame);
@@ -2508,70 +2521,10 @@ requestPage(location.hash.replace("#","") || "inicio", false);
 </script>
 
 
-<script id="finale-audio-player">
-(() => {
-  const button = document.getElementById("finaleSongBtn");
-  const status = document.getElementById("finaleSongStatus");
-  if (!button) return;
-  const track = new Audio("https://www.myinstants.com/media/sounds/saturado-navidad.mp3");
-  track.preload = "none";
-  track.volume = 0.28;
-  let playing = false;
-
-  button.addEventListener("click", async () => {
-    if (playing) {
-      track.pause();
-      track.currentTime = 0;
-      playing = false;
-      button.textContent = "▶ Reproducir Saturado Navidad";
-      if (status) status.textContent = "Reproducción pausada.";
-      return;
-    }
-    try {
-      track.currentTime = 0;
-      await track.play();
-      playing = true;
-      button.textContent = "Ⅱ Pausar canción";
-      if (status) status.textContent = "Reproduciendo · volumen moderado";
-    } catch (error) {
-      if (status) status.textContent = "No se pudo cargar el audio. Puedes abrirlo directamente en MyInstants.";
-      button.textContent = "↗ Abrir audio";
-      button.onclick = () => window.open("https://www.myinstants.com/es/instant/saturado-navidad-46973/", "_blank", "noopener");
-    }
-  });
-
-  track.addEventListener("ended", () => {
-    playing = false;
-    button.textContent = "▶ Reproducir Saturado Navidad";
-    if (status) status.textContent = "Fin de la canción.";
-  });
-})();
-</script>
 
 
-<script id="finale-audio-autoplay">
-(() => {
-  const finaleTrack = new Audio("https://www.myinstants.com/media/sounds/saturado-navidad.mp3");
-  finaleTrack.preload = "auto";
-  finaleTrack.volume = 0.28;
-  let finaleStarted = false;
 
-  window.addEventListener("experience:pagechange", (event) => {
-    if (event.detail?.page === "final") {
-      // La navegación se produce por interacción del usuario; se intenta iniciar aquí.
-      finaleTrack.currentTime = 0;
-      finaleTrack.play().then(() => { finaleStarted = true; }).catch(() => {
-        // Si el navegador bloquea autoplay, no se muestra ningún reproductor intrusivo.
-        finaleStarted = false;
-      });
-    } else if (finaleStarted) {
-      finaleTrack.pause();
-      finaleTrack.currentTime = 0;
-      finaleStarted = false;
-    }
-  });
-})();
-</script>
+
 
 </body>
 </html>
