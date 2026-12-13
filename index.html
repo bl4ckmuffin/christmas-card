@@ -3298,7 +3298,19 @@ document.getElementById('asocSubmitBtn')?.addEventListener('click', () => {
 (() => {
   const btn = document.createElement('button');
   btn.id = 'giftBtn'; btn.type = 'button';
-  btn.textContent = '🎁';
+  btn.innerHTML = `<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
+<path d="M18 22 C10 16 8 8 12 3 M14 14 C10 13 7 10 6 6 M20 18 C16 12 16 7 19 3" stroke="#caa06a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M46 22 C54 16 56 8 52 3 M50 14 C54 13 57 10 58 6 M44 18 C48 12 48 7 45 3" stroke="#caa06a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="14" cy="30" rx="7" ry="5" fill="#a9744f" transform="rotate(-25 14 30)"/>
+<ellipse cx="50" cy="30" rx="7" ry="5" fill="#a9744f" transform="rotate(25 50 30)"/>
+<ellipse cx="32" cy="38" rx="17" ry="19" fill="#b9835a"/>
+<ellipse cx="32" cy="47" rx="11" ry="9" fill="#e8c39a"/>
+<circle cx="25" cy="35" r="2.6" fill="#2b1a10"/>
+<path class="reno-wink" d="M36 35 q3.5 3 7 0" stroke="#2b1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle class="reno-nose" cx="32" cy="44" r="4.6" fill="#e01f3d"/>
+<circle cx="30.4" cy="42.4" r="1.4" fill="#ffb3c0"/>
+<path d="M27 53 q5 3.4 10 0" stroke="#7a4a28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg>`;
   btn.setAttribute('aria-label','Caja sorpresa');
   const msg = document.createElement('div');
   msg.id = 'giftMsg';
@@ -3558,6 +3570,14 @@ html,body,a,button,input,textarea,select,label{cursor:url("data:image/svg+xml;ba
 </script>
 <style id="xmas-cursor-force">
 *{cursor:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0OCIgaGVpZ2h0PSI0OCIgdmlld0JveD0iMCAwIDQ4IDQ4Ij48bGluZSB4MT0iMTMiIHkxPSI0NSIgeDI9IjMyIiB5Mj0iMTciIHN0cm9rZT0iI2M5OTcyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48cG9seWdvbiBwb2ludHM9IjM0LDEgMzcsOSA0NSw5LjUgMzksMTQuNSA0MSwyMiAzNCwxNy41IDI3LDIyIDI5LDE0LjUgMjMsOS41IDMxLDkiIGZpbGw9IiNmZmQ2NjQiIHN0cm9rZT0iI2IwN2MxYSIgc3Ryb2tlLXdpZHRoPSIxLjIiLz48cG9seWdvbiBwb2ludHM9IjM0LDYgMzUuNSwxMC41IDQwLDEwLjggMzYuNSwxMy41IDM3LjgsMTggMzQsMTUuMiAzMC4yLDE4IDMxLjUsMTMuNSAyOCwxMC44IDMyLjUsMTAuNSIgZmlsbD0iI2ZmZjBiZSIvPjwvc3ZnPg==") 34 13,auto !important;}
+</style>
+<style id="reno-btn">
+#giftBtn{display:grid;place-items:center;padding:0;}
+#giftBtn svg{display:block;}
+.reno-nose{animation:reno-glow 1.6s ease-in-out infinite;}
+@keyframes reno-glow{0%,100%{filter:drop-shadow(0 0 2px rgba(255,60,90,.7))}50%{filter:drop-shadow(0 0 7px rgba(255,60,90,1))}}
+.reno-wink{transform-origin:39.5px 35px;animation:reno-wink 3.2s ease-in-out infinite;}
+@keyframes reno-wink{0%,88%,100%{transform:scaleY(1)}92%,96%{transform:scaleY(.15)}}
 </style>
 </body>
 </html>
