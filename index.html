@@ -1344,7 +1344,19 @@ footer{color:#b79c91}
     <div class="jack-grid" aria-hidden="true"></div>
     <div class="jack-orbit orbit-a" aria-hidden="true"></div>
     <div class="jack-orbit orbit-b" aria-hidden="true"></div>
-    <div class="jack-snowglobe" aria-hidden="true"><span>✦</span></div>
+    <div class="jack-snowglobe" id="renoGlobe" role="button" aria-label="Reno sorpresa" tabindex="0"><svg viewBox="0 0 64 64" width="50" height="50" aria-hidden="true">
+<path d="M18 22 C10 16 8 8 12 3 M14 14 C10 13 7 10 6 6 M20 18 C16 12 16 7 19 3" stroke="#caa06a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M46 22 C54 16 56 8 52 3 M50 14 C54 13 57 10 58 6 M44 18 C48 12 48 7 45 3" stroke="#caa06a" stroke-width="3" fill="none" stroke-linecap="round"/>
+<ellipse cx="14" cy="30" rx="7" ry="5" fill="#a9744f" transform="rotate(-25 14 30)"/>
+<ellipse cx="50" cy="30" rx="7" ry="5" fill="#a9744f" transform="rotate(25 50 30)"/>
+<ellipse cx="32" cy="38" rx="17" ry="19" fill="#b9835a"/>
+<ellipse cx="32" cy="47" rx="11" ry="9" fill="#e8c39a"/>
+<circle cx="25" cy="35" r="2.6" fill="#2b1a10"/>
+<path class="reno-wink" d="M36 35 q3.5 3 7 0" stroke="#2b1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle class="reno-nose" cx="32" cy="44" r="4.6" fill="#e01f3d"/>
+<circle cx="30.4" cy="42.4" r="1.4" fill="#ffb3c0"/>
+<path d="M27 53 q5 3.4 10 0" stroke="#7a4a28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+</svg></div>
     <div class="jack-window back-window" aria-hidden="true">
      <div class="jw-bar"><i></i><i></i><i></i><span>northpole.ac / portal</span></div>
      <div class="jw-content"><span class="jw-kicker">PORTAL DEL POLO NORTE</span><strong>Tu regalo está<br>esperando.</strong><div class="jw-line"></div><div class="jw-line short"></div><div class="jw-ghost-button">ABRIR FELICITACIÓN</div></div>
@@ -3298,19 +3310,7 @@ document.getElementById('asocSubmitBtn')?.addEventListener('click', () => {
 (() => {
   const btn = document.createElement('button');
   btn.id = 'giftBtn'; btn.type = 'button';
-  btn.innerHTML = `<svg viewBox="0 0 64 64" width="46" height="46" aria-hidden="true">
-<path d="M18 22 C10 16 8 8 12 3 M14 14 C10 13 7 10 6 6 M20 18 C16 12 16 7 19 3" stroke="#caa06a" stroke-width="3" fill="none" stroke-linecap="round"/>
-<path d="M46 22 C54 16 56 8 52 3 M50 14 C54 13 57 10 58 6 M44 18 C48 12 48 7 45 3" stroke="#caa06a" stroke-width="3" fill="none" stroke-linecap="round"/>
-<ellipse cx="14" cy="30" rx="7" ry="5" fill="#a9744f" transform="rotate(-25 14 30)"/>
-<ellipse cx="50" cy="30" rx="7" ry="5" fill="#a9744f" transform="rotate(25 50 30)"/>
-<ellipse cx="32" cy="38" rx="17" ry="19" fill="#b9835a"/>
-<ellipse cx="32" cy="47" rx="11" ry="9" fill="#e8c39a"/>
-<circle cx="25" cy="35" r="2.6" fill="#2b1a10"/>
-<path class="reno-wink" d="M36 35 q3.5 3 7 0" stroke="#2b1a10" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-<circle class="reno-nose" cx="32" cy="44" r="4.6" fill="#e01f3d"/>
-<circle cx="30.4" cy="42.4" r="1.4" fill="#ffb3c0"/>
-<path d="M27 53 q5 3.4 10 0" stroke="#7a4a28" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-</svg>`;
+  btn.textContent = '🎁';
   btn.setAttribute('aria-label','Caja sorpresa');
   const msg = document.createElement('div');
   msg.id = 'giftMsg';
@@ -3582,5 +3582,16 @@ html,body,a,button,input,textarea,select,label{cursor:url("data:image/svg+xml;ba
 .reno-wink{transform-origin:39.5px 35px;animation:reno-wink 3.2s ease-in-out infinite;}
 @keyframes reno-wink{0%,88%,100%{transform:scaleY(1)}92%,96%{transform:scaleY(.15)}}
 </style>
+<script id="reno-globe-js">
+(() => {
+  const globe = document.getElementById('renoGlobe');
+  if (!globe) return;
+  globe.style.cursor = 'pointer';
+  globe.addEventListener('click', () => {
+    const gift = document.getElementById('giftBtn');
+    if (gift) gift.click();
+  });
+})();
+</script>
 </body>
 </html>
