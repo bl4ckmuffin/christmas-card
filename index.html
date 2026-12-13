@@ -2683,7 +2683,7 @@ requestPage(location.hash.replace("#","") || "inicio", false);
   replay?.addEventListener('click', playSequence);
   // Agitar la bola: nevada intensa, balanceo y un deseo al azar.
   const wishes = [
-    'Que 2027 nos traiga vulnerabilidades interesantes y ningún finding que acabe siendo un falso positivo.',
+    'Que <span style="font-family:Georgia,serif;">2027</span> nos traiga vulnerabilidades interesantes y ningún finding que acabe siendo un falso positivo.',
     'Que los únicos escalados sean de privilegios, nunca de problemas con el manager.',
     'Que dejen de perseguirnos con las notificaciones de Convocar.Training.',
     'Que RR. HH. nos deje de asignar cursos obligatorios que nadie recuerda haber solicitado.',
@@ -2734,7 +2734,7 @@ requestPage(location.hash.replace("#","") || "inicio", false);
       wrap.appendChild(wish);
     }
     if (wish) {
-      wish.textContent = wishes[wishIndex++ % wishes.length];
+      wish.innerHTML = wishes[wishIndex++ % wishes.length];
       wish.style.opacity = '1';
       clearTimeout(wish._hide);
       wish._hide = setTimeout(()=>{ wish.style.opacity = '0'; }, 6500);
